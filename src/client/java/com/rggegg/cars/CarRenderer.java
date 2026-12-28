@@ -8,6 +8,7 @@ import net.minecraft.client.render.entity.EntityRenderer;
 import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.RotationAxis;
 
 public final class CarRenderer extends EntityRenderer<CarEntity> {
     private static final Identifier TEXTURE = CarsOfTheCraft.id("textures/entity/sedan.png");
@@ -23,7 +24,7 @@ public final class CarRenderer extends EntityRenderer<CarEntity> {
     public void render(CarEntity entity, float yaw, float tickDelta, MatrixStack matrices,
                        VertexConsumerProvider vertexConsumers, int light) {
         matrices.push();
-        this.setupTransforms(entity, matrices, tickDelta, yaw, tickDelta);
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F - entity.getYaw(tickDelta)));
         matrices.scale(-1.0F, -1.0F, 1.0F);
         matrices.translate(0.0F, -1.501F, 0.0F);
 
