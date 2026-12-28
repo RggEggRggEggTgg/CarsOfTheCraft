@@ -13,7 +13,6 @@ import net.minecraft.client.util.math.MatrixStack;
 public final class CarModel extends EntityModel<CarEntity> {
     private final ModelPart root, hood, frontBumper, rearBumper, leftDoor, rightDoor;
     private final ModelPart frontLeftWheel, frontRightWheel, rearLeftWheel, rearRightWheel, headlights;
-    private final ModelPart steeringWheel, leftArm, rightArm, leftLeg, rightLeg, acceleratorPedal, brakePedal;
 
     public CarModel(ModelPart modelRoot) {
         root=modelRoot.getChild("car"); hood=root.getChild("hood");
@@ -22,9 +21,6 @@ public final class CarModel extends EntityModel<CarEntity> {
         frontLeftWheel=root.getChild("front_left_wheel"); frontRightWheel=root.getChild("front_right_wheel");
         rearLeftWheel=root.getChild("rear_left_wheel"); rearRightWheel=root.getChild("rear_right_wheel");
         headlights=root.getChild("headlights");
-        steeringWheel=root.getChild("steering_wheel"); leftArm=root.getChild("left_arm"); rightArm=root.getChild("right_arm");
-        leftLeg=root.getChild("left_leg"); rightLeg=root.getChild("right_leg");
-        acceleratorPedal=root.getChild("accelerator_pedal"); brakePedal=root.getChild("brake_pedal");
     }
 
     public static TexturedModelData getTexturedModelData() {
@@ -69,18 +65,6 @@ public final class CarModel extends EntityModel<CarEntity> {
         car.addChild("front_right_wheel",ModelPartBuilder.create().uv(32,104).cuboid(-2.0F,-3.8F,-4.0F,4.0F,7.6F,8.0F),ModelTransform.pivot(-7.1F,-2.6F,-9.5F));
         car.addChild("rear_left_wheel",ModelPartBuilder.create().uv(32,104).cuboid(-2.0F,-3.8F,-4.0F,4.0F,7.6F,8.0F),ModelTransform.pivot(7.1F,-2.6F,9.2F));
         car.addChild("rear_right_wheel",ModelPartBuilder.create().uv(32,104).cuboid(-2.0F,-3.8F,-4.0F,4.0F,7.6F,8.0F),ModelTransform.pivot(-7.1F,-2.6F,9.2F));
-        // Animated cockpit driver rig and foot controls.
-        ModelPartData sw=car.addChild("steering_wheel",ModelPartBuilder.create()
-            .uv(0,112).cuboid(-2.7F,-0.35F,-0.35F,5.4F,0.7F,0.7F)
-            .cuboid(-0.35F,-2.7F,-0.35F,0.7F,5.4F,0.7F)
-            .cuboid(-0.35F,-0.35F,-0.55F,0.7F,0.7F,1.1F),ModelTransform.pivot(-2.4F,-9.1F,-5.2F));
-        sw.addChild("wheel_column",ModelPartBuilder.create().uv(16,112).cuboid(-0.45F,-0.45F,0.0F,0.9F,0.9F,2.5F),ModelTransform.NONE);
-        car.addChild("left_arm",ModelPartBuilder.create().uv(24,112).cuboid(-0.42F,-0.42F,-3.7F,0.84F,0.84F,4.1F).cuboid(-0.48F,-0.48F,-0.45F,0.96F,0.96F,0.9F),ModelTransform.pivot(-4.0F,-8.0F,-2.5F));
-        car.addChild("right_arm",ModelPartBuilder.create().uv(24,112).cuboid(-0.42F,-0.42F,-3.7F,0.84F,0.84F,4.1F).cuboid(-0.48F,-0.48F,-0.45F,0.96F,0.96F,0.9F),ModelTransform.pivot(-0.8F,-8.0F,-2.5F));
-        car.addChild("left_leg",ModelPartBuilder.create().uv(40,112).cuboid(-0.55F,-0.55F,-2.8F,1.1F,1.1F,3.2F).cuboid(-0.48F,-0.48F,-0.45F,0.96F,0.96F,1.0F),ModelTransform.pivot(-3.6F,-5.6F,1.7F));
-        car.addChild("right_leg",ModelPartBuilder.create().uv(40,112).cuboid(-0.55F,-0.55F,-2.8F,1.1F,1.1F,3.2F).cuboid(-0.48F,-0.48F,-0.45F,0.96F,0.96F,1.0F),ModelTransform.pivot(-1.4F,-5.6F,1.7F));
-        car.addChild("accelerator_pedal",ModelPartBuilder.create().uv(56,112).cuboid(-0.55F,-0.12F,-0.8F,1.1F,0.25F,1.6F),ModelTransform.pivot(-1.2F,-5.5F,-4.4F));
-        car.addChild("brake_pedal",ModelPartBuilder.create().uv(56,112).cuboid(-0.55F,-0.12F,-0.8F,1.1F,0.25F,1.6F),ModelTransform.pivot(-3.1F,-5.5F,-4.4F));
         car.addChild("rear_wing",ModelPartBuilder.create().uv(88,88).cuboid(-7.2F,-9.0F,11.0F,14.4F,0.6F,2.0F)
             .cuboid(-5.8F,-8.8F,10.8F,0.7F,2.0F,0.7F).cuboid(5.1F,-8.8F,10.8F,0.7F,2.0F,0.7F),ModelTransform.NONE);
         return TexturedModelData.of(data,128,128);
@@ -88,7 +72,6 @@ public final class CarModel extends EntityModel<CarEntity> {
 
     @Override public void setAngles(CarEntity e,float limbAngle,float limbDistance,float progress,float headYaw,float headPitch) {
         float spin=e.getWheelRotation(), steer=e.getSteeringAngle();
-        float pedal=e.getPedalInput();
         leftDoor.yaw=e.getDoorAngle(); rightDoor.yaw=-e.getDoorAngle();
         frontLeftWheel.pitch=spin; frontRightWheel.pitch=spin; rearLeftWheel.pitch=spin; rearRightWheel.pitch=spin;
         frontLeftWheel.yaw=steer; frontRightWheel.yaw=steer;
@@ -101,13 +84,6 @@ public final class CarModel extends EntityModel<CarEntity> {
         root.roll=e.getBodyRoll();
         leftDoor.pivotX=6.7F-e.getLeftDamage()*0.65F; rightDoor.pivotX=-6.7F+e.getRightDamage()*0.65F;
         headlights.visible=e.hasHeadlights();
-        steeringWheel.roll=-steer*1.35F;
-        leftArm.yaw=-steer*0.28F; rightArm.yaw=-steer*0.28F;
-        leftArm.pitch=steer*0.12F; rightArm.pitch=steer*0.12F;
-        acceleratorPedal.pitch=pedal>0.0F?pedal*0.38F:0.0F;
-        brakePedal.pitch=pedal<0.0F?-pedal*0.42F:0.0F;
-        rightLeg.pitch=pedal>0.0F?-pedal*0.18F:0.0F;
-        leftLeg.pitch=pedal<0.0F?pedal*0.18F:0.0F;
     }
     @Override public void render(MatrixStack matrices,VertexConsumer vertices,int light,int overlay,float r,float g,float b,float a) {
         root.render(matrices,vertices,light,overlay,r,g,b,a);
