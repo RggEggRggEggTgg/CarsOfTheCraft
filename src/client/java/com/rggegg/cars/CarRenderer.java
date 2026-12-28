@@ -11,7 +11,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.math.RotationAxis;
 
 public final class CarRenderer extends EntityRenderer<CarEntity> {
-    private static final Identifier TEXTURE = CarsOfTheCraft.id("textures/entity/sedan.png");
+    private static final Identifier TEXTURE = CarsOfTheCraft.id("textures/entity/vortex_gt.png");
     private final CarModel model;
 
     public CarRenderer(EntityRendererFactory.Context context) {
