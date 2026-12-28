@@ -25,6 +25,7 @@ public final class CarEntity extends Entity {
     private static final TrackedData<Float> DOOR_ANGLE = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
     private static final TrackedData<Float> WHEEL_ROTATION = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
     private static final TrackedData<Float> STEERING_ANGLE = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
+    private static final TrackedData<Float> PEDAL_INPUT = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
     private static final TrackedData<Float> BODY_ROLL = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
     private static final TrackedData<Float> SUSP_FL = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
     private static final TrackedData<Float> SUSP_FR = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
@@ -56,6 +57,7 @@ public final class CarEntity extends Entity {
         this.dataTracker.startTracking(DOOR_ANGLE, 0.0F);
         this.dataTracker.startTracking(WHEEL_ROTATION, 0.0F);
         this.dataTracker.startTracking(STEERING_ANGLE, 0.0F);
+        this.dataTracker.startTracking(PEDAL_INPUT, 0.0F);
         this.dataTracker.startTracking(BODY_ROLL, 0.0F);
         this.dataTracker.startTracking(SUSP_FL, 0.0F);
         this.dataTracker.startTracking(SUSP_FR, 0.0F);
@@ -145,6 +147,7 @@ public final class CarEntity extends Entity {
         float wheelRotation = this.dataTracker.get(WHEEL_ROTATION);
         this.dataTracker.set(WHEEL_ROTATION, wheelRotation + (float) (forwardSpeed * 0.22D));
         this.dataTracker.set(STEERING_ANGLE, this.steeringInput * 0.42F);
+        this.dataTracker.set(PEDAL_INPUT, occupied ? this.throttleInput : 0.0F);
         this.dataTracker.set(BODY_ROLL, MathHelper.lerp(0.22F, this.dataTracker.get(BODY_ROLL), -this.steeringInput * (float) speedRatio * 0.12F));
         this.tickSuspension();
 
@@ -296,6 +299,8 @@ public final class CarEntity extends Entity {
     public float getSteeringAngle() {
         return this.dataTracker.get(STEERING_ANGLE);
     }
+
+    public float getPedalInput() { return this.dataTracker.get(PEDAL_INPUT); }
 
     public float getBodyRoll() {
         return this.dataTracker.get(BODY_ROLL);
