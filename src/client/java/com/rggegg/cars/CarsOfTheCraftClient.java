@@ -62,7 +62,7 @@ public final class CarsOfTheCraftClient implements ClientModInitializer {
             if(client.world.isAir(pos)&&!placedLights.containsKey(pos)) {
                 BlockState old=client.world.getBlockState(pos);
                 placedLights.put(pos.toImmutable(),old);
-                client.world.setBlockState(pos,Blocks.LIGHT.getDefaultState().with(LightBlock.LEVEL,15),Block.NOTIFY_LISTENERS);
+                client.world.setBlockState(pos,Blocks.LIGHT.getDefaultState().with(LightBlock.LEVEL_15,15),Block.NOTIFY_LISTENERS);
             }
         }
     }
