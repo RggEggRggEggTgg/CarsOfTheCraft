@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "LCL",
+    "IWI"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "L": { "item": "minecraft:leather" },
+    "C": { "item": "minecraft:copper_ingot" },
+    "W": { "item": "minecraft:white_wool" }
+  },
+  "result": {
+    "item": "cars_of_the_craft:car_item",
+    "count": 1
+  }
+}
