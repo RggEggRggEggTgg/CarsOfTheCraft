@@ -1,6 +1,5 @@
 package com.rggegg.cars;
 
-import net.minecraft.entity.SpawnReason;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.util.ActionResult;
@@ -20,7 +19,7 @@ public final class CarItem extends Item {
         }
 
         BlockPos placePos = context.getBlockPos().offset(context.getSide());
-        CarEntity car = CarsOfTheCraft.CAR.create(world, SpawnReason.SPAWN_ITEM);
+        CarEntity car = CarsOfTheCraft.CAR.create(world);
         if (car == null) {
             return ActionResult.FAIL;
         }
