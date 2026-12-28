@@ -301,6 +301,11 @@ public final class CarEntity extends Entity {
         return this.dataTracker.get(BODY_ROLL);
     }
 
+    public float getSuspensionFL() { return this.dataTracker.get(SUSP_FL); }
+    public float getSuspensionFR() { return this.dataTracker.get(SUSP_FR); }
+    public float getSuspensionRL() { return this.dataTracker.get(SUSP_RL); }
+    public float getSuspensionRR() { return this.dataTracker.get(SUSP_RR); }
+
     public float getEngineHealth() {
         return this.dataTracker.get(ENGINE_HEALTH);
     }
