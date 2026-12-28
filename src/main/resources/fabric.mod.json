@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "cars_of_the_craft",
+  "version": "${version}",
+  "name": "Cars of the Craft",
+  "description": "Mobile-friendly cars with simulated traction, suspension, collision damage, animated doors and headlights.",
+  "authors": ["RggEggRggEggTgg"],
+  "contact": {
+    "sources": "https://github.com/RggEggRggEggTgg/CarsOfTheCraft"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.rggegg.cars.CarsOfTheCraft"],
+    "client": ["com.rggegg.cars.CarsOfTheCraftClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
