@@ -282,10 +282,19 @@ public final class CarEntity extends Entity {
             return ActionResult.PASS;
         }
         if (!this.getWorld().isClient) {
-            player.startRiding(this);
-            this.doorHoldTicks = 12;
+            // Force the mount request through so mobile interaction reliably boards the car.
+            boolean mounted = player.startRiding(this, true);
+            if (mounted) {
+                this.doorHoldTicks = 12;
+            }
         }
-        return ActionResult.SUCCESS;
+        return ActionResult.success(this.getWorld().isClient);
+    }
+
+    @Override
+    public float getTargetingMargin() {
+        // Slightly forgiving hitbox for tapping the car on touch screens.
+        return 0.55F;
     }
 
     public float getDoorAngle() {
