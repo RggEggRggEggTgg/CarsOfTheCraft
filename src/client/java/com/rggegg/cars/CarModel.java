@@ -11,154 +11,81 @@ import net.minecraft.client.render.entity.model.EntityModel;
 import net.minecraft.client.util.math.MatrixStack;
 
 public final class CarModel extends EntityModel<CarEntity> {
-    private final ModelPart root;
-    private final ModelPart hood;
-    private final ModelPart frontBumper;
-    private final ModelPart rearBumper;
-    private final ModelPart leftDoor;
-    private final ModelPart rightDoor;
-    private final ModelPart frontLeftWheel;
-    private final ModelPart frontRightWheel;
-    private final ModelPart rearLeftWheel;
-    private final ModelPart rearRightWheel;
-    private final ModelPart headlights;
+    private final ModelPart root, hood, frontBumper, rearBumper, leftDoor, rightDoor;
+    private final ModelPart frontLeftWheel, frontRightWheel, rearLeftWheel, rearRightWheel, headlights;
 
     public CarModel(ModelPart modelRoot) {
-        this.root = modelRoot.getChild("car");
-        this.hood = this.root.getChild("hood");
-        this.frontBumper = this.root.getChild("front_bumper");
-        this.rearBumper = this.root.getChild("rear_bumper");
-        this.leftDoor = this.root.getChild("left_door");
-        this.rightDoor = this.root.getChild("right_door");
-        this.frontLeftWheel = this.root.getChild("front_left_wheel");
-        this.frontRightWheel = this.root.getChild("front_right_wheel");
-        this.rearLeftWheel = this.root.getChild("rear_left_wheel");
-        this.rearRightWheel = this.root.getChild("rear_right_wheel");
-        this.headlights = this.root.getChild("headlights");
+        root=modelRoot.getChild("car"); hood=root.getChild("hood");
+        frontBumper=root.getChild("front_bumper"); rearBumper=root.getChild("rear_bumper");
+        leftDoor=root.getChild("left_door"); rightDoor=root.getChild("right_door");
+        frontLeftWheel=root.getChild("front_left_wheel"); frontRightWheel=root.getChild("front_right_wheel");
+        rearLeftWheel=root.getChild("rear_left_wheel"); rearRightWheel=root.getChild("rear_right_wheel");
+        headlights=root.getChild("headlights");
     }
 
     public static TexturedModelData getTexturedModelData() {
-        ModelData modelData = new ModelData();
-        ModelPartData car = modelData.getRoot().addChild(
-                "car",
-                ModelPartBuilder.create(),
-                ModelTransform.pivot(0.0F, 24.0F, 0.0F)
-        );
-
-        car.addChild("underbody",
-                ModelPartBuilder.create().uv(0, 0).cuboid(-7.0F, -6.0F, -14.0F, 14.0F, 4.0F, 28.0F),
-                ModelTransform.NONE);
-
-        car.addChild("hood",
-                ModelPartBuilder.create()
-                        .uv(0, 0).cuboid(-6.0F, -8.0F, -14.0F, 12.0F, 2.0F, 8.0F)
-                        .uv(96, 64).cuboid(-5.5F, -6.4F, -13.5F, 11.0F, 0.4F, 5.0F),
-                ModelTransform.NONE);
-
-        car.addChild("trunk",
-                ModelPartBuilder.create().uv(0, 0).cuboid(-6.0F, -8.0F, 6.0F, 12.0F, 2.0F, 7.0F),
-                ModelTransform.NONE);
-
-        car.addChild("cabin",
-                ModelPartBuilder.create()
-                        .uv(0, 0).cuboid(-5.0F, -14.0F, -6.0F, 10.0F, 7.0F, 12.0F)
-                        .uv(0, 64).cuboid(-4.65F, -13.0F, -5.6F, 9.3F, 4.5F, 0.35F)
-                        .uv(0, 64).cuboid(-4.65F, -13.0F, 5.25F, 9.3F, 4.5F, 0.35F)
-                        .uv(0, 64).cuboid(-5.1F, -13.0F, -4.9F, 0.35F, 4.5F, 9.8F)
-                        .uv(0, 64).cuboid(4.75F, -13.0F, -4.9F, 0.35F, 4.5F, 9.8F),
-                ModelTransform.NONE);
-
-        car.addChild("roof",
-                ModelPartBuilder.create().uv(0, 0).cuboid(-4.8F, -15.0F, -4.7F, 9.6F, 1.2F, 9.4F),
-                ModelTransform.NONE);
-
-        car.addChild("front_bumper",
-                ModelPartBuilder.create()
-                        .uv(96, 64).cuboid(-7.3F, -5.3F, -15.0F, 14.6F, 1.8F, 1.2F)
-                        .uv(96, 64).cuboid(-6.3F, -4.1F, -15.1F, 12.6F, 0.6F, 0.6F),
-                ModelTransform.NONE);
-
-        car.addChild("rear_bumper",
-                ModelPartBuilder.create()
-                        .uv(96, 64).cuboid(-7.3F, -5.3F, 13.8F, 14.6F, 1.8F, 1.2F),
-                ModelTransform.NONE);
-
-        car.addChild("headlights",
-                ModelPartBuilder.create()
-                        .uv(64, 64).cuboid(-6.2F, -7.1F, -14.2F, 3.2F, 1.6F, 0.5F)
-                        .uv(64, 64).cuboid(3.0F, -7.1F, -14.2F, 3.2F, 1.6F, 0.5F),
-                ModelTransform.NONE);
-
-        car.addChild("tail_lights",
-                ModelPartBuilder.create()
-                        .uv(64, 64).cuboid(-6.2F, -7.1F, 13.7F, 3.2F, 1.6F, 0.5F)
-                        .uv(64, 64).cuboid(3.0F, -7.1F, 13.7F, 3.2F, 1.6F, 0.5F),
-                ModelTransform.NONE);
-
-        ModelPartData leftDoor = car.addChild("left_door",
-                ModelPartBuilder.create().uv(0, 0).cuboid(-0.5F, -4.5F, -4.5F, 1.0F, 5.2F, 9.0F),
-                ModelTransform.pivot(6.4F, -6.8F, -2.8F));
-        leftDoor.addChild("left_door_window",
-                ModelPartBuilder.create().uv(0, 64).cuboid(-0.58F, -8.0F, -3.7F, 1.16F, 3.0F, 7.4F),
-                ModelTransform.NONE);
-
-        ModelPartData rightDoor = car.addChild("right_door",
-                ModelPartBuilder.create().uv(0, 0).cuboid(-0.5F, -4.5F, -4.5F, 1.0F, 5.2F, 9.0F),
-                ModelTransform.pivot(-6.4F, -6.8F, -2.8F));
-        rightDoor.addChild("right_door_window",
-                ModelPartBuilder.create().uv(0, 64).cuboid(-0.58F, -8.0F, -3.7F, 1.16F, 3.0F, 7.4F),
-                ModelTransform.NONE);
-
-        car.addChild("front_left_wheel",
-                ModelPartBuilder.create().uv(32, 64).cuboid(-2.0F, -3.7F, -4.0F, 4.0F, 7.4F, 8.0F),
-                ModelTransform.pivot(7.0F, -2.8F, -9.0F));
-        car.addChild("front_right_wheel",
-                ModelPartBuilder.create().uv(32, 64).cuboid(-2.0F, -3.7F, -4.0F, 4.0F, 7.4F, 8.0F),
-                ModelTransform.pivot(-7.0F, -2.8F, -9.0F));
-        car.addChild("rear_left_wheel",
-                ModelPartBuilder.create().uv(32, 64).cuboid(-2.0F, -3.7F, -4.0F, 4.0F, 7.4F, 8.0F),
-                ModelTransform.pivot(7.0F, -2.8F, 9.0F));
-        car.addChild("rear_right_wheel",
-                ModelPartBuilder.create().uv(32, 64).cuboid(-2.0F, -3.7F, -4.0F, 4.0F, 7.4F, 8.0F),
-                ModelTransform.pivot(-7.0F, -2.8F, 9.0F));
-
-        car.addChild("side_mirrors",
-                ModelPartBuilder.create()
-                        .uv(96, 64).cuboid(-8.2F, -11.0F, -3.0F, 1.4F, 1.0F, 2.2F)
-                        .uv(96, 64).cuboid(6.8F, -11.0F, -3.0F, 1.4F, 1.0F, 2.2F),
-                ModelTransform.NONE);
-
-        return TexturedModelData.of(modelData, 128, 128);
+        ModelData data=new ModelData();
+        ModelPartData car=data.getRoot().addChild("car",ModelPartBuilder.create(),ModelTransform.pivot(0,24,0));
+        // Original Vortex GT silhouette: long pointed nose, low canopy, broad rear haunches.
+        car.addChild("underbody",ModelPartBuilder.create().uv(0,0).cuboid(-7.4F,-5.4F,-14.8F,14.8F,3.1F,29.6F),ModelTransform.NONE);
+        car.addChild("hood",ModelPartBuilder.create()
+            .uv(0,0).cuboid(-6.7F,-7.4F,-15.0F,13.4F,2.0F,9.2F)
+            .uv(0,40).cuboid(-5.8F,-6.3F,-17.0F,11.6F,1.0F,4.2F)
+            .uv(40,40).cuboid(-6.9F,-5.6F,-13.8F,13.8F,0.7F,6.8F),ModelTransform.NONE);
+        car.addChild("rear_deck",ModelPartBuilder.create().uv(0,56).cuboid(-6.8F,-7.1F,7.0F,13.6F,1.8F,7.0F),ModelTransform.NONE);
+        car.addChild("cabin",ModelPartBuilder.create()
+            .uv(0,64).cuboid(-4.9F,-13.2F,-5.6F,9.8F,6.0F,10.8F)
+            .uv(40,64).cuboid(-4.45F,-12.6F,-5.0F,8.9F,4.5F,0.35F)
+            .uv(40,64).cuboid(-4.45F,-12.6F,5.15F,8.9F,4.5F,0.35F)
+            .uv(40,64).cuboid(-5.0F,-12.5F,-4.5F,0.35F,4.4F,9.3F)
+            .uv(40,64).cuboid(4.65F,-12.5F,-4.5F,0.35F,4.4F,9.3F),ModelTransform.NONE);
+        car.addChild("roof",ModelPartBuilder.create().uv(72,64).cuboid(-4.5F,-14.0F,-3.8F,9.0F,1.0F,7.2F),ModelTransform.NONE);
+        car.addChild("front_bumper",ModelPartBuilder.create()
+            .uv(0,88).cuboid(-7.6F,-5.2F,-16.0F,15.2F,1.4F,1.4F)
+            .uv(36,88).cuboid(-6.7F,-4.4F,-16.2F,13.4F,0.45F,1.0F)
+            .uv(0,96).cuboid(-6.2F,-4.0F,-15.0F,12.4F,0.45F,1.2F),ModelTransform.NONE);
+        car.addChild("rear_bumper",ModelPartBuilder.create()
+            .uv(0,88).cuboid(-7.5F,-5.1F,14.0F,15.0F,1.5F,1.4F)
+            .uv(36,88).cuboid(-5.8F,-4.0F,14.2F,11.6F,0.8F,1.0F),ModelTransform.NONE);
+        car.addChild("side_skirts",ModelPartBuilder.create()
+            .uv(72,88).cuboid(-7.5F,-4.8F,-7.0F,1.0F,1.0F,15.0F)
+            .uv(72,88).cuboid(6.5F,-4.8F,-7.0F,1.0F,1.0F,15.0F),ModelTransform.NONE);
+        car.addChild("headlights",ModelPartBuilder.create()
+            .uv(64,0).cuboid(-6.3F,-6.8F,-15.2F,3.4F,0.7F,0.35F)
+            .uv(64,0).cuboid(2.9F,-6.8F,-15.2F,3.4F,0.7F,0.35F)
+            .uv(64,8).cuboid(-6.0F,-6.3F,-15.0F,2.8F,0.35F,0.25F)
+            .uv(64,8).cuboid(3.2F,-6.3F,-15.0F,2.8F,0.35F,0.25F),ModelTransform.NONE);
+        car.addChild("tail_lights",ModelPartBuilder.create().uv(64,16)
+            .cuboid(-6.2F,-6.7F,14.0F,12.4F,0.7F,0.35F),ModelTransform.NONE);
+        ModelPartData ld=car.addChild("left_door",ModelPartBuilder.create().uv(0,0).cuboid(-0.45F,-4.1F,-4.4F,0.9F,4.7F,8.8F),ModelTransform.pivot(6.7F,-6.2F,-2.7F));
+        ld.addChild("left_door_window",ModelPartBuilder.create().uv(40,64).cuboid(-0.5F,-7.3F,-3.7F,1.0F,2.8F,7.4F),ModelTransform.NONE);
+        ModelPartData rd=car.addChild("right_door",ModelPartBuilder.create().uv(0,0).cuboid(-0.45F,-4.1F,-4.4F,0.9F,4.7F,8.8F),ModelTransform.pivot(-6.7F,-6.2F,-2.7F));
+        rd.addChild("right_door_window",ModelPartBuilder.create().uv(40,64).cuboid(-0.5F,-7.3F,-3.7F,1.0F,2.8F,7.4F),ModelTransform.NONE);
+        car.addChild("front_left_wheel",ModelPartBuilder.create().uv(32,104).cuboid(-2.0F,-3.8F,-4.0F,4.0F,7.6F,8.0F),ModelTransform.pivot(7.1F,-2.6F,-9.5F));
+        car.addChild("front_right_wheel",ModelPartBuilder.create().uv(32,104).cuboid(-2.0F,-3.8F,-4.0F,4.0F,7.6F,8.0F),ModelTransform.pivot(-7.1F,-2.6F,-9.5F));
+        car.addChild("rear_left_wheel",ModelPartBuilder.create().uv(32,104).cuboid(-2.0F,-3.8F,-4.0F,4.0F,7.6F,8.0F),ModelTransform.pivot(7.1F,-2.6F,9.2F));
+        car.addChild("rear_right_wheel",ModelPartBuilder.create().uv(32,104).cuboid(-2.0F,-3.8F,-4.0F,4.0F,7.6F,8.0F),ModelTransform.pivot(-7.1F,-2.6F,9.2F));
+        car.addChild("rear_wing",ModelPartBuilder.create().uv(88,88).cuboid(-7.2F,-9.0F,11.0F,14.4F,0.6F,2.0F)
+            .cuboid(-5.8F,-8.8F,10.8F,0.7F,2.0F,0.7F).cuboid(5.1F,-8.8F,10.8F,0.7F,2.0F,0.7F),ModelTransform.NONE);
+        return TexturedModelData.of(data,128,128);
     }
 
-    @Override
-    public void setAngles(CarEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
-        float wheelSpin = entity.getWheelRotation();
-        float steer = entity.getSteeringAngle();
-
-        this.leftDoor.yaw = entity.getDoorAngle();
-        this.rightDoor.yaw = -entity.getDoorAngle();
-        this.frontLeftWheel.pitch = wheelSpin;
-        this.frontRightWheel.pitch = wheelSpin;
-        this.rearLeftWheel.pitch = wheelSpin;
-        this.rearRightWheel.pitch = wheelSpin;
-        this.frontLeftWheel.yaw = steer;
-        this.frontRightWheel.yaw = steer;
-
-        float frontDamage = entity.getFrontDamage();
-        float rearDamage = entity.getRearDamage();
-        this.hood.pitch = -frontDamage * 0.13F;
-        this.frontBumper.pivotZ = frontDamage * 1.5F;
-        this.rearBumper.pivotZ = rearDamage * 1.1F;
-        this.root.roll = entity.getBodyRoll();
-        this.leftDoor.pivotX = 6.4F - entity.getLeftDamage() * 0.65F;
-        this.rightDoor.pivotX = -6.4F + entity.getRightDamage() * 0.65F;
-        this.headlights.visible = entity.hasHeadlights();
+    @Override public void setAngles(CarEntity e,float limbAngle,float limbDistance,float progress,float headYaw,float headPitch) {
+        float spin=e.getWheelRotation(), steer=e.getSteeringAngle();
+        leftDoor.yaw=e.getDoorAngle(); rightDoor.yaw=-e.getDoorAngle();
+        frontLeftWheel.pitch=spin; frontRightWheel.pitch=spin; rearLeftWheel.pitch=spin; rearRightWheel.pitch=spin;
+        frontLeftWheel.yaw=steer; frontRightWheel.yaw=steer;
+        frontLeftWheel.pivotY=-2.6F+e.getSuspensionFL()*16.0F;
+        frontRightWheel.pivotY=-2.6F+e.getSuspensionFR()*16.0F;
+        rearLeftWheel.pivotY=-2.6F+e.getSuspensionRL()*16.0F;
+        rearRightWheel.pivotY=-2.6F+e.getSuspensionRR()*16.0F;
+        float front=e.getFrontDamage(), rear=e.getRearDamage();
+        hood.pitch=-front*0.13F; frontBumper.pivotZ=front*1.5F; rearBumper.pivotZ=rear*1.1F;
+        root.roll=e.getBodyRoll();
+        leftDoor.pivotX=6.7F-e.getLeftDamage()*0.65F; rightDoor.pivotX=-6.7F+e.getRightDamage()*0.65F;
+        headlights.visible=e.hasHeadlights();
     }
-
-    @Override
-    public void render(MatrixStack matrices, VertexConsumer vertices, int light, int overlay,
-                       float red, float green, float blue, float alpha) {
-        this.root.render(matrices, vertices, light, overlay, red, green, blue, alpha);
+    @Override public void render(MatrixStack matrices,VertexConsumer vertices,int light,int overlay,float r,float g,float b,float a) {
+        root.render(matrices,vertices,light,overlay,r,g,b,a);
     }
 }
