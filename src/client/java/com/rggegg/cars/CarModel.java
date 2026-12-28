@@ -21,39 +21,45 @@ public final class CarModel extends EntityModel<CarEntity> {
     private final ModelPart frontRightWheel;
     private final ModelPart rearLeftWheel;
     private final ModelPart rearRightWheel;
+    private final ModelPart headlights;
 
-    public CarModel(ModelPart root) {
-        this.root = root;
-        this.hood = root.getChild("hood");
-        this.frontBumper = root.getChild("front_bumper");
-        this.rearBumper = root.getChild("rear_bumper");
-        this.leftDoor = root.getChild("left_door");
-        this.rightDoor = root.getChild("right_door");
-        this.frontLeftWheel = root.getChild("front_left_wheel");
-        this.frontRightWheel = root.getChild("front_right_wheel");
-        this.rearLeftWheel = root.getChild("rear_left_wheel");
-        this.rearRightWheel = root.getChild("rear_right_wheel");
+    public CarModel(ModelPart modelRoot) {
+        this.root = modelRoot.getChild("car");
+        this.hood = this.root.getChild("hood");
+        this.frontBumper = this.root.getChild("front_bumper");
+        this.rearBumper = this.root.getChild("rear_bumper");
+        this.leftDoor = this.root.getChild("left_door");
+        this.rightDoor = this.root.getChild("right_door");
+        this.frontLeftWheel = this.root.getChild("front_left_wheel");
+        this.frontRightWheel = this.root.getChild("front_right_wheel");
+        this.rearLeftWheel = this.root.getChild("rear_left_wheel");
+        this.rearRightWheel = this.root.getChild("rear_right_wheel");
+        this.headlights = this.root.getChild("headlights");
     }
 
     public static TexturedModelData getTexturedModelData() {
         ModelData modelData = new ModelData();
-        ModelPartData root = modelData.getRoot();
+        ModelPartData car = modelData.getRoot().addChild(
+                "car",
+                ModelPartBuilder.create(),
+                ModelTransform.pivot(0.0F, 24.0F, 0.0F)
+        );
 
-        root.addChild("underbody",
+        car.addChild("underbody",
                 ModelPartBuilder.create().uv(0, 0).cuboid(-7.0F, -6.0F, -14.0F, 14.0F, 4.0F, 28.0F),
                 ModelTransform.NONE);
 
-        root.addChild("hood",
+        car.addChild("hood",
                 ModelPartBuilder.create()
                         .uv(0, 0).cuboid(-6.0F, -8.0F, -14.0F, 12.0F, 2.0F, 8.0F)
                         .uv(96, 64).cuboid(-5.5F, -6.4F, -13.5F, 11.0F, 0.4F, 5.0F),
                 ModelTransform.NONE);
 
-        root.addChild("trunk",
+        car.addChild("trunk",
                 ModelPartBuilder.create().uv(0, 0).cuboid(-6.0F, -8.0F, 6.0F, 12.0F, 2.0F, 7.0F),
                 ModelTransform.NONE);
 
-        root.addChild("cabin",
+        car.addChild("cabin",
                 ModelPartBuilder.create()
                         .uv(0, 0).cuboid(-5.0F, -14.0F, -6.0F, 10.0F, 7.0F, 12.0F)
                         .uv(0, 64).cuboid(-4.65F, -13.0F, -5.6F, 9.3F, 4.5F, 0.35F)
@@ -62,61 +68,61 @@ public final class CarModel extends EntityModel<CarEntity> {
                         .uv(0, 64).cuboid(4.75F, -13.0F, -4.9F, 0.35F, 4.5F, 9.8F),
                 ModelTransform.NONE);
 
-        root.addChild("roof",
+        car.addChild("roof",
                 ModelPartBuilder.create().uv(0, 0).cuboid(-4.8F, -15.0F, -4.7F, 9.6F, 1.2F, 9.4F),
                 ModelTransform.NONE);
 
-        root.addChild("front_bumper",
+        car.addChild("front_bumper",
                 ModelPartBuilder.create()
                         .uv(96, 64).cuboid(-7.3F, -5.3F, -15.0F, 14.6F, 1.8F, 1.2F)
                         .uv(96, 64).cuboid(-6.3F, -4.1F, -15.1F, 12.6F, 0.6F, 0.6F),
                 ModelTransform.NONE);
 
-        root.addChild("rear_bumper",
+        car.addChild("rear_bumper",
                 ModelPartBuilder.create()
                         .uv(96, 64).cuboid(-7.3F, -5.3F, 13.8F, 14.6F, 1.8F, 1.2F),
                 ModelTransform.NONE);
 
-        root.addChild("headlights",
+        car.addChild("headlights",
                 ModelPartBuilder.create()
                         .uv(64, 64).cuboid(-6.2F, -7.1F, -14.2F, 3.2F, 1.6F, 0.5F)
                         .uv(64, 64).cuboid(3.0F, -7.1F, -14.2F, 3.2F, 1.6F, 0.5F),
                 ModelTransform.NONE);
 
-        root.addChild("tail_lights",
+        car.addChild("tail_lights",
                 ModelPartBuilder.create()
                         .uv(64, 64).cuboid(-6.2F, -7.1F, 13.7F, 3.2F, 1.6F, 0.5F)
                         .uv(64, 64).cuboid(3.0F, -7.1F, 13.7F, 3.2F, 1.6F, 0.5F),
                 ModelTransform.NONE);
 
-        ModelPartData leftDoor = root.addChild("left_door",
+        ModelPartData leftDoor = car.addChild("left_door",
                 ModelPartBuilder.create().uv(0, 0).cuboid(-0.5F, -4.5F, -4.5F, 1.0F, 5.2F, 9.0F),
                 ModelTransform.pivot(6.4F, -6.8F, -2.8F));
         leftDoor.addChild("left_door_window",
                 ModelPartBuilder.create().uv(0, 64).cuboid(-0.58F, -8.0F, -3.7F, 1.16F, 3.0F, 7.4F),
                 ModelTransform.NONE);
 
-        ModelPartData rightDoor = root.addChild("right_door",
+        ModelPartData rightDoor = car.addChild("right_door",
                 ModelPartBuilder.create().uv(0, 0).cuboid(-0.5F, -4.5F, -4.5F, 1.0F, 5.2F, 9.0F),
                 ModelTransform.pivot(-6.4F, -6.8F, -2.8F));
         rightDoor.addChild("right_door_window",
                 ModelPartBuilder.create().uv(0, 64).cuboid(-0.58F, -8.0F, -3.7F, 1.16F, 3.0F, 7.4F),
                 ModelTransform.NONE);
 
-        root.addChild("front_left_wheel",
+        car.addChild("front_left_wheel",
                 ModelPartBuilder.create().uv(32, 64).cuboid(-2.0F, -3.7F, -4.0F, 4.0F, 7.4F, 8.0F),
                 ModelTransform.pivot(7.0F, -2.8F, -9.0F));
-        root.addChild("front_right_wheel",
+        car.addChild("front_right_wheel",
                 ModelPartBuilder.create().uv(32, 64).cuboid(-2.0F, -3.7F, -4.0F, 4.0F, 7.4F, 8.0F),
                 ModelTransform.pivot(-7.0F, -2.8F, -9.0F));
-        root.addChild("rear_left_wheel",
+        car.addChild("rear_left_wheel",
                 ModelPartBuilder.create().uv(32, 64).cuboid(-2.0F, -3.7F, -4.0F, 4.0F, 7.4F, 8.0F),
                 ModelTransform.pivot(7.0F, -2.8F, 9.0F));
-        root.addChild("rear_right_wheel",
+        car.addChild("rear_right_wheel",
                 ModelPartBuilder.create().uv(32, 64).cuboid(-2.0F, -3.7F, -4.0F, 4.0F, 7.4F, 8.0F),
                 ModelTransform.pivot(-7.0F, -2.8F, 9.0F));
 
-        root.addChild("side_mirrors",
+        car.addChild("side_mirrors",
                 ModelPartBuilder.create()
                         .uv(96, 64).cuboid(-8.2F, -11.0F, -3.0F, 1.4F, 1.0F, 2.2F)
                         .uv(96, 64).cuboid(6.8F, -11.0F, -3.0F, 1.4F, 1.0F, 2.2F),
@@ -142,12 +148,12 @@ public final class CarModel extends EntityModel<CarEntity> {
         float frontDamage = entity.getFrontDamage();
         float rearDamage = entity.getRearDamage();
         this.hood.pitch = -frontDamage * 0.13F;
-        this.frontBumper.pivotZ = -14.0F + frontDamage * 1.5F;
-        this.rearBumper.pivotZ = 0.0F + rearDamage * 1.1F;
+        this.frontBumper.pivotZ = frontDamage * 1.5F;
+        this.rearBumper.pivotZ = rearDamage * 1.1F;
         this.root.roll = entity.getBodyRoll();
-
         this.leftDoor.pivotX = 6.4F - entity.getLeftDamage() * 0.65F;
         this.rightDoor.pivotX = -6.4F + entity.getRightDamage() * 0.65F;
+        this.headlights.visible = entity.hasHeadlights();
     }
 
     @Override
