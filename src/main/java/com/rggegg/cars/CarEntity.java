@@ -14,6 +14,8 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.world.RaycastContext;
 import net.minecraft.world.World;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
@@ -24,6 +26,10 @@ public final class CarEntity extends Entity {
     private static final TrackedData<Float> WHEEL_ROTATION = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
     private static final TrackedData<Float> STEERING_ANGLE = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
     private static final TrackedData<Float> BODY_ROLL = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
+    private static final TrackedData<Float> SUSP_FL = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
+    private static final TrackedData<Float> SUSP_FR = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
+    private static final TrackedData<Float> SUSP_RL = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
+    private static final TrackedData<Float> SUSP_RR = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
     private static final TrackedData<Float> ENGINE_HEALTH = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
     private static final TrackedData<Float> TYRE_HEALTH = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
     private static final TrackedData<Float> FRONT_DAMAGE = DataTracker.registerData(CarEntity.class, TrackedDataHandlerRegistry.FLOAT);
@@ -51,6 +57,10 @@ public final class CarEntity extends Entity {
         this.dataTracker.startTracking(WHEEL_ROTATION, 0.0F);
         this.dataTracker.startTracking(STEERING_ANGLE, 0.0F);
         this.dataTracker.startTracking(BODY_ROLL, 0.0F);
+        this.dataTracker.startTracking(SUSP_FL, 0.0F);
+        this.dataTracker.startTracking(SUSP_FR, 0.0F);
+        this.dataTracker.startTracking(SUSP_RL, 0.0F);
+        this.dataTracker.startTracking(SUSP_RR, 0.0F);
         this.dataTracker.startTracking(ENGINE_HEALTH, 1.0F);
         this.dataTracker.startTracking(TYRE_HEALTH, 1.0F);
         this.dataTracker.startTracking(FRONT_DAMAGE, 0.0F);
@@ -136,6 +146,7 @@ public final class CarEntity extends Entity {
         this.dataTracker.set(WHEEL_ROTATION, wheelRotation + (float) (forwardSpeed * 0.22D));
         this.dataTracker.set(STEERING_ANGLE, this.steeringInput * 0.42F);
         this.dataTracker.set(BODY_ROLL, MathHelper.lerp(0.22F, this.dataTracker.get(BODY_ROLL), -this.steeringInput * (float) speedRatio * 0.12F));
+        this.tickSuspension();
 
         double impactSpeed = horizontal.horizontalLength();
         this.move(MovementType.SELF, this.getVelocity());
@@ -151,6 +162,29 @@ public final class CarEntity extends Entity {
         if (this.isOnGround() && this.getVelocity().y != 0.0D) {
             this.setVelocity(this.getVelocity().x, 0.0D, this.getVelocity().z);
         }
+    }
+
+    private void tickSuspension() {
+        // Four independent short-travel spring units. Raycasts sample the ground beneath each wheel.
+        float fl = sampleWheelTravel(-0.43D, -0.56D);
+        float fr = sampleWheelTravel(0.43D, -0.56D);
+        float rl = sampleWheelTravel(-0.43D, 0.56D);
+        float rr = sampleWheelTravel(0.43D, 0.56D);
+        this.dataTracker.set(SUSP_FL, MathHelper.lerp(0.38F, this.dataTracker.get(SUSP_FL), fl));
+        this.dataTracker.set(SUSP_FR, MathHelper.lerp(0.38F, this.dataTracker.get(SUSP_FR), fr));
+        this.dataTracker.set(SUSP_RL, MathHelper.lerp(0.38F, this.dataTracker.get(SUSP_RL), rl));
+        this.dataTracker.set(SUSP_RR, MathHelper.lerp(0.38F, this.dataTracker.get(SUSP_RR), rr));
+    }
+
+    private float sampleWheelTravel(double localX, double localZ) {
+        float yaw = this.getYaw() * ((float)Math.PI / 180.0F);
+        double wx = this.getX() + localX * MathHelper.cos(yaw) - localZ * MathHelper.sin(yaw);
+        double wz = this.getZ() + localX * MathHelper.sin(yaw) + localZ * MathHelper.cos(yaw);
+        Vec3d start = new Vec3d(wx, this.getY() + 0.55D, wz);
+        Vec3d end = new Vec3d(wx, this.getY() - 0.22D, wz);
+        BlockHitResult hit = this.getWorld().raycast(new RaycastContext(start, end, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, this));
+        if (hit.getType() == net.minecraft.util.hit.HitResult.Type.MISS) return 0.0F;
+        return MathHelper.clamp((float)(hit.getPos().y - this.getY() + 0.05D), -0.14F, 0.14F);
     }
 
     private void tickDoors() {
